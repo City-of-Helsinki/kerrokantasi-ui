@@ -57,37 +57,20 @@ describe('section', () => {
   });
 
   describe('getSectionCommentingMessage ', () => {
-    it('should return "openCommenting" when commenting is open', () => {
-      const section = initNewSection({ commenting: 'open' });
-      const value = getSectionCommentingMessage(section);
-      expect(value).toBe('openCommenting');
-    });
-
-    it('should return "commentRegisteredUsersOnly" when commenting is registered', () => {
-      const section = initNewSection({ commenting: 'registered' });
-      const value = getSectionCommentingMessage(section);
-      expect(value).toBe('commentRegisteredUsersOnly');
-    });
-
-    it('should return "commentStrongRegisteredUsersOnly" when commenting is strong', () => {
-      const section = initNewSection({ commenting: 'strong' });
-      const value = getSectionCommentingMessage(section);
-      expect(value).toBe('commentStrongRegisteredUsersOnly');
-    });
-
-    it('should return "noCommenting" when commenting is none', () => {
-      const section = initNewSection({ commenting: 'none' });
-      const value = getSectionCommentingMessage(section);
-      expect(value).toBe('noCommenting');
-    });
-
-    it('should return "openCommenting" as default', () => {
-      const section = initNewSection({
-        commenting: 'somethingThatShouldntHappen',
-      });
-      const value = getSectionCommentingMessage(section);
-      expect(value).toBe('openCommenting');
-    });
+    it.each([
+      ['open', 'openCommenting'],
+      ['registered', 'commentRegisteredUsersOnly'],
+      ['strong', 'commentStrongRegisteredUsersOnly'],
+      ['none', 'noCommenting'],
+      ['somethingThatShouldntHappen', 'openCommenting'],
+    ])(
+      'should return the message for commenting "%s"',
+      (commenting, expected) => {
+        const section = initNewSection({ commenting });
+        const value = getSectionCommentingMessage(section);
+        expect(value).toBe(expected);
+      }
+    );
   });
 
   describe('getSectionCommentingErrorMessage ', () => {

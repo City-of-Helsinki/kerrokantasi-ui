@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/pseudo-random */
 /* eslint-disable sonarjs/no-uniq-key */
 /* eslint-disable sonarjs/todo-tag */
 import { useRef, useState, useEffect, useMemo } from 'react';

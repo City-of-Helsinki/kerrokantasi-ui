@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/pseudo-random */
 /* eslint-disable sonarjs/no-uniq-key */
 /* eslint-disable import-x/no-unresolved */
 import { useState, useMemo, useCallback } from 'react';

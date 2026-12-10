@@ -294,7 +294,7 @@ describe('<UserProfile />', () => {
 
     renderComponent(store);
 
-    expect(screen.queryByText('noFavoriteHearings')).toBeInTheDocument();
+    expect(screen.getByText('noFavoriteHearings')).toBeInTheDocument();
   });
 
   it('should remove from favorites', async () => {

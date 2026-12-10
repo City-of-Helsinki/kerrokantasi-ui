@@ -1,4 +1,3 @@
-/* eslint-disable sonarjs/pseudo-random */
 /* eslint-disable jsx-a11y/iframe-has-title */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
