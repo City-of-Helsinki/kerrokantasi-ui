@@ -1,5 +1,4 @@
 /* eslint-disable sonarjs/todo-tag */
-/* eslint-disable sonarjs/pseudo-random */
 /* eslint-disable sonarjs/no-uniq-key */
 import L, { LatLng } from 'leaflet';
 import { Polygon, GeoJSON, Marker, Polyline } from 'react-leaflet';

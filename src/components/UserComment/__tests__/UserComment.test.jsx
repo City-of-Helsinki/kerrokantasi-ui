@@ -58,22 +58,14 @@ describe('<UserComment />', () => {
     renderComponent();
   });
 
-  it('should render user', async () => {
+  it.each([
+    ['user', 'DefaultUser'],
+    ['exact creation date and time', '10.09.2021 12:30'],
+    ['hearing comment status', 'openHearing'],
+  ])('should render %s', async (_, text) => {
     renderComponent();
 
-    expect(await screen.findByText('DefaultUser')).toBeInTheDocument();
-  });
-
-  it('should render the exact creation date and time', async () => {
-    renderComponent();
-
-    expect(await screen.findByText('10.09.2021 12:30')).toBeInTheDocument();
-  });
-
-  it('should render hearing comment status', async () => {
-    renderComponent();
-
-    expect(await screen.findByText('openHearing')).toBeInTheDocument();
+    expect(await screen.findByText(text)).toBeInTheDocument();
   });
 
   it('should render comment body', async () => {
