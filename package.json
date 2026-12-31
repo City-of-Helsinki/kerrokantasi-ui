@@ -65,7 +65,7 @@
     "eslint-plugin-sonarjs": "^4.1.0",
     "esrun": "^3.2.30",
     "font-awesome": "^4.7.0",
-    "glob": "^14.0.2",
+    "glob": "^15.0.14",
     "globals": "^17.0.0",
     "hds-core": "^6.0.5",
     "hds-design-tokens": "^6.0.5",
